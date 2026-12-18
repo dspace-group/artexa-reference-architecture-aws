@@ -32,7 +32,7 @@ module "eks-addons" {
   enable_amazon_eks_vpc_cni            = true
   enable_amazon_eks_coredns            = true
   enable_amazon_eks_kube_proxy         = true
-  enable_ingress_nginx                 = true
+  enable_ingress_nginx                 = false
   enable_cluster_autoscaler            = true
   enable_amazon_eks_aws_ebs_csi_driver = true
   tags                                 = var.tags
