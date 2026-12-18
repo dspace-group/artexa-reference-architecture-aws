@@ -16,14 +16,13 @@ module "eks" {
   cluster_endpoint_public_access_cidrs = var.cluster_endpoint_public_access_cidrs
   managed_node_groups = {
     default = {
-      node_group_name    = "default"
-      min_size           = var.linuxNodeCountMin
-      max_size           = var.linuxNodeCountMax
-      desired_size       = var.linuxNodeCountMin
-      subnet_ids         = local.private_subnet_ids
-      instance_types     = var.linuxNodeSize
-      ami_type           = "BOTTLEROCKET_x86_64"
-      launch_template_os = "bottlerocket"
+      node_group_name = "default"
+      min_size        = var.linuxNodeCountMin
+      max_size        = var.linuxNodeCountMax
+      desired_size    = var.linuxNodeCountMin
+      subnet_ids      = local.private_subnet_ids
+      instance_types  = var.linuxNodeSize
+      ami_type        = "AL2023_x86_64_STANDARD"
     }
   }
 }
@@ -33,7 +32,7 @@ module "eks-addons" {
   enable_amazon_eks_vpc_cni            = true
   enable_amazon_eks_coredns            = true
   enable_amazon_eks_kube_proxy         = true
-  enable_ingress_nginx                 = true
+  enable_ingress_nginx                 = false
   enable_cluster_autoscaler            = true
   enable_amazon_eks_aws_ebs_csi_driver = true
   tags                                 = var.tags
